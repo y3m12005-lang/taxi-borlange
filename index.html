@@ -66,7 +66,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--accent)}
@@ -140,7 +140,7 @@ section{padding:96px 0}
 .promise span{font-size:.9rem;color:var(--muted);line-height:1.35}
 
 /* Band */
-.band{background:#fff;box-shadow:var(--shadow-lg);position:relative;z-index:2}
+.band{background:#fff;box-shadow:var(--shadow-lg);position:relative;z-index:2;overflow:hidden}
 .band .wrap{display:grid;grid-template-columns:1.25fr repeat(3,1fr);align-items:stretch}
 .band-brand{position:relative;display:flex;align-items:center;gap:16px;padding:28px 40px 28px 0;color:#fff;text-decoration:none;isolation:isolate}
 .band-brand::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;left:-100vw;background:linear-gradient(120deg,var(--accent),var(--accent-dark));clip-path:polygon(0 0,100% 0,calc(100% - 32px) 100%,0 100%)}
@@ -194,7 +194,7 @@ section{padding:96px 0}
 
 /* Fleet cards */
 .fleet .sec-head{margin-bottom:40px}
-.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px}
 .car{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
 .car:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
 .car img{width:100%;aspect-ratio:4/3;object-fit:cover}
